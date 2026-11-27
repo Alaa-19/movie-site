@@ -1,6 +1,6 @@
 import "./MovieCard.css";
 
-function MovieCard({ title, year, genre, rating, poster, available }) {
+function MovieCard({ title, year, genre, rating, poster, available,duration }) {
   return (
     <article className="movie-card">
       <div className="movie-card__poster">
@@ -12,6 +12,7 @@ function MovieCard({ title, year, genre, rating, poster, available }) {
         <p className="movie-card__meta">
           {year} · {duration} דק׳
         </p>
+        
         <div className="movie-card__footer">
           <span className="movie-card__genre">{genre}</span>
           <span className="movie-card__rating">★ {rating}</span>
