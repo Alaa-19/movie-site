@@ -3,16 +3,29 @@ import Footer from "./components/Footer.jsx";
 import MovieList from "./components/MovieList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
-import { movies } from "./data/movies.js";
+import { movies} from "./data/movies.js";
+import { useState } from "react";
 
 function App() {
+  
+  const [query, setQuery] = useState("");
+  const text = query.trim().toLowerCase();
   const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const topRated = movies.filter(movie => movie.rating >= 8.7);
+  // const shownMovies = onlyAvailable
+  //   ? movies.filter(movie => movie.available)
+  //   : movies;
+  let shownMovies = movies;
+  if (onlyAvailable) {
+    shownMovies = shownMovies.filter(movie => movie.available);
+  }
+  if (text !== "") {
+    shownMovies = shownMovies.filter(movie =>
+      movie.title.toLowerCase().includes(text)
+    );
+  }
 
-  const topRated = movies.find(movie => movie.rating >= 8.7);
-  const shownMovies = onlyAvailable
-    ? movies.filter(movie => movie.available)
-    : movies;
-
+  
   function toggleAvailable() {
     setOnlyAvailable(!onlyAvailable);
   }
@@ -29,10 +42,10 @@ function App() {
         <MovieList title="הכי מדורגים" movies={topRated} />
 
         <div className="toolbar">
-          <SearchBar />
+          <SearchBar query={query} onQueryChange={setQuery}/>
           <button
             className={onlyAvailable ? "btn btn--active" : "btn"}
-            onclick={toggleAvailable}
+            onClick={toggleAvailable}
           >
             רק זמינים לצפייה
           </button>
