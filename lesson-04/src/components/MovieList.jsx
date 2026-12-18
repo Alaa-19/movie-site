@@ -1,14 +1,14 @@
 import MovieCard from "./MovieCard.jsx";
-import { movies } from "../data/movies.js";
 import "./MovieList.css";
 
-function MovieList() {
+function MovieList({ title, movies }) {
   return (
     <section className="movie-list">
-      <h2 className="movie-list__title">כל הסרטים</h2>
+      <h2 className="movie-list__title">{`${title} (${movies.length})`}</h2>
       <div className="movie-list__grid">
       {movies.map(movie => (
          <MovieCard
+            key={movie.id}
             title={movie.title}
             year={movie.year}
             duration={movie.duration}
