@@ -6,9 +6,12 @@ import AddMovieForm from "./components/AddMovieForm.jsx";
 import { movies} from "./data/movies.js";
 import { useState } from "react";
 
+
 function App() {
   
+  const [sortBy, setSortBy] = useState("rating");
   const [query, setQuery] = useState("");
+  const [genre, setGenre] = useState("all");
   const text = query.trim().toLowerCase();
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const topRated = movies.filter(movie => movie.rating >= 8.7);
@@ -24,7 +27,20 @@ function App() {
       movie.title.toLowerCase().includes(text)
     );
   }
+if (genre !== "all") {
+    shownMovies = shownMovies.filter(movie => movie.genre === genre);
+  }
+    shownMovies = [...shownMovies].sort(compareMovies);
 
+  function compareMovies(a, b) {
+    if (sortBy === "year") {
+      return b.year - a.year;
+    }
+    if (sortBy === "title") {
+      return a.title.localeCompare(b.title);
+    }
+    return b.rating - a.rating;
+  }
   
   function toggleAvailable() {
     setOnlyAvailable(!onlyAvailable);
@@ -42,7 +58,8 @@ function App() {
         <MovieList title="הכי מדורגים" movies={topRated} />
 
         <div className="toolbar">
-          <SearchBar query={query} onQueryChange={setQuery}/>
+          <SearchBar query={query} onQueryChange={setQuery} genre={genre}
+            onGenreChange={setGenre} onSortChange={setSortBy}/>
           <button
             className={onlyAvailable ? "btn btn--active" : "btn"}
             onClick={toggleAvailable}
